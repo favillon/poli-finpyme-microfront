@@ -4,6 +4,8 @@ Evolución del frontend de FinPyme desde una SPA monolítica hacia una arquitect
 de **microfrontends** con **Vue 3**, **Pinia** y **Module Federation**
 (`@originjs/vite-plugin-federation`) sobre **Vite 6**.
 
+**Repositorio:** <https://github.com/favillon/poli-finpyme-microfront>
+
 ```
 Usuario → Shell (contenedor)
              ├─ MFE onboarding  (:5001)  Registro y verificación de empresa

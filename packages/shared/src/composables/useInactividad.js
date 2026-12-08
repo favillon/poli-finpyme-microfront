@@ -4,6 +4,7 @@
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useSesionStore } from '../stores/sesion'
+import { bus } from '../bus.js'
 
 export const MINUTOS_INACTIVIDAD = 15
 
@@ -26,7 +27,10 @@ export function useInactividad() {
   }
 
   const expirar = () => {
+    const email = sesionStore.email
+
     sesionStore.cerrarSesion()
+    bus.emit('finpyme:sesion-cerrada', { email, motivo: 'inactividad' })
     sessionStorage.removeItem(CLAVE)
     router.push({ path: '/', query: { expirada: '1' } })
   }

@@ -59,3 +59,10 @@ coverage/
 
 # ---------- Pruebas E2E / Playwright ----------
 .playwright-mcp/
+
+# ---------- Documentos Word ----------
+*.docx
+*.doc
+*.dotx
+# Archivos temporales de bloqueo de Office (Word/Excel/PowerPoint)
+~$*

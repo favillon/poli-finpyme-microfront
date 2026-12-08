@@ -107,6 +107,7 @@ import AppBusqueda from './AppBusqueda.vue'
 import { useCuentaStore } from '@shared/stores/cuenta'
 import { useSesionStore } from '@shared/stores/sesion'
 import { useEmpresaStore } from '@shared/stores/empresa'
+import { bus } from '@shared/bus.js'
 
 const router = useRouter()
 const cuentaStore = useCuentaStore()
@@ -114,8 +115,14 @@ const sesionStore = useSesionStore()
 const empresaStore = useEmpresaStore()
 
 const salir = () => {
+  const email = sesionStore.email
+
   sesionStore.cerrarSesion()
   empresaStore.reiniciar()
+
+  // Notifica a los microfrontends interesados (p. ej. limpiar borradores).
+  bus.emit('finpyme:sesion-cerrada', { email })
+
   router.push('/')
 }
 </script>

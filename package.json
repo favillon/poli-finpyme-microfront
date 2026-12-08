@@ -1,0 +1,32 @@
+{
+  "name": "finpyme-front",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "FinPyme - arquitectura de microfrontends con Vue 3, Pinia y Module Federation",
+  "scripts": {
+    "dev": "pnpm run build:remotes && concurrently -k -n shell,onboarding,solicitud,credito,pagos,cuenta -c blue,green,magenta,cyan,yellow,gray \"pnpm dev:shell\" \"pnpm dev:onboarding\" \"pnpm dev:solicitud\" \"pnpm dev:credito\" \"pnpm dev:pagos\" \"pnpm dev:cuenta\"",
+    "dev:shell": "pnpm --filter @finpyme/shell run dev",
+    "dev:onboarding": "pnpm --filter @finpyme/mfe-onboarding run preview",
+    "dev:solicitud": "pnpm --filter @finpyme/mfe-solicitud run preview",
+    "dev:credito": "pnpm --filter @finpyme/mfe-credito run preview",
+    "dev:pagos": "pnpm --filter @finpyme/mfe-pagos run preview",
+    "dev:cuenta": "pnpm --filter @finpyme/mfe-cuenta run preview",
+    "build:remotes": "pnpm --filter \"./mfes/*\" run build",
+    "build": "pnpm run build:remotes && pnpm --filter @finpyme/shell run build",
+    "preview:remotes": "concurrently -k -n onboarding,solicitud,credito,pagos,cuenta -c green,magenta,cyan,yellow,gray \"pnpm dev:onboarding\" \"pnpm dev:solicitud\" \"pnpm dev:credito\" \"pnpm dev:pagos\" \"pnpm dev:cuenta\"",
+    "clean": "rm -rf apps/shell/dist mfes/*/dist"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "pinia": "^3.0.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@originjs/vite-plugin-federation": "^1.4.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "concurrently": "^10.1.0",
+    "vite": "^6.0.7"
+  }
+}

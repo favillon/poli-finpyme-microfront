@@ -1,0 +1,21 @@
+# Normaliza los saltos de línea para que el repo se comporte igual en
+# macOS, Linux y Windows.
+* text=auto eol=lf
+
+# Lenguajes del proyecto
+*.js     text
+*.vue    text
+*.css    text
+*.json   text
+*.md     text
+*.html   text
+
+# Archivos que no deben normalizarse
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.ico    binary
+*.woff   binary
+*.woff2  binary
+package-lock.json  text eol=lf

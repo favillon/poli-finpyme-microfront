@@ -1,0 +1,7 @@
+{
+  "name": "@finpyme/shared",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Contrato de estado, utilidades, componentes de diseño y bus de eventos compartidos por el Shell y los microfrontends de FinPyme."
+}

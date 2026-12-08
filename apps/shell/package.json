@@ -1,0 +1,11 @@
+{
+  "name": "@finpyme/shell",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5000",
+    "build": "vite build",
+    "preview": "vite preview --port 5000 --strictPort"
+  }
+}

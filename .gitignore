@@ -1,0 +1,61 @@
+# ---------- Dependencias ----------
+node_modules/
+.pnpm-store/
+
+# ---------- Build ----------
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ---------- Logs ----------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---------- Variables de entorno ----------
+# .env SÍ se versiona: solo contiene VITE_* y todo VITE_* termina público
+# dentro del bundle del navegador, así que nunca debe llevar secretos.
+.env.local
+.env.*.local
+# Si algún día agregas credenciales reales, descomenta:
+# .env
+
+# ---------- Editores ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ---------- Sistema operativo ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---------- Cachés y cobertura ----------
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# ---------- Despliegue ----------
+.vercel/
+.netlify/
+
+# ---------- Pruebas E2E / Playwright ----------
+.playwright-mcp/
